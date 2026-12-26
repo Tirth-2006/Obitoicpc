@@ -1,13 +1,27 @@
 >> t1: Prefix & Suffix Sums:
 
 vector<long long> pref(n + 2, 0), suff(n + 2, 0);
-for (int i = 1; i <= n; i++) pref[i] = pref[i - 1] + a[i];
-for (int i = n; i >= 1; i--) suff[i] = suff[i + 1] + a[i];
-// Sum of range [L, R] = pref[R] - pref[L - 1]
+
+for (int i = 1; i <= n; i++)
+    pref[i] = pref[i - 1] + a[i];
+
+for (int i = n; i >= 1; i--)
+    suff[i] = suff[i + 1] + a[i];
+
+// Sum of inclusive range [L, R]
+long long sum = pref[R] - pref[L - 1];
+
+// Alternatively, using suffix
+long long sum2 = suff[L] - suff[R + 1];
 
 
 >> t2: Prefix Minimum & Suffix Maximum:
 
-vector<long long> prefMin(n + 2, LLONG_MAX), suffMax(n + 2, LLONG_MIN);
-for (int i = 1; i <= n; i++) prefMin[i] = min(prefMin[i - 1], a[i]);
-for (int i = n; i >= 1; i--) suffMax[i] = max(suffMax[i + 1], a[i]);
+vector<long long> prefMin(n + 2, LLONG_MAX);
+vector<long long> suffMax(n + 2, LLONG_MIN);
+
+for (int i = 1; i <= n; i++)
+    prefMin[i] = min(prefMin[i - 1], a[i]);
+
+for (int i = n; i >= 1; i--)
+    suffMax[i] = max(suffMax[i + 1], a[i]);
